@@ -1,196 +1,1523 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M_ASSAKREM</title>
-    <link rel="stylesheet" href="style2WithNewFirstpage.css">
-    <link rel="icon" type="image/x-icon" href="images/utilisateur.ico">
-
-</head>
-
-<body>
-
-    <div class="FirstPage">
-        <img id="img1" src="images/leftStar.png" alt="leftStar">
-        <p class="poetsenFont animation">M</p>
-        <img id="img2" src="images/leftStar.png" alt="RightStar">
-    </div>
-
-    <div class="SecondPage">
-        <div class="card">
-            <h2>Mehdi ASSAKREM</h2>
-            <img id="personalPhoto" src="images/imagepersonnellePNG.png" alt="personal photo">
-            <p>Hello, I'm a graduate with a Masters degree in <b> Plant Biotechnology </b> ready to enter the work force
-                and performe my best in the tasks givven to me.</p>
-
-            <div class="downloadLink">
-                <img id="CVImage" src="images/telechargements.png" alt="download">
-                <a id="CVLink" href="CVEnglishWithCertifact_compressed.pdf"> Check out My CV</a>
-            </div>
-
-        </div>
-        <div class="card" style="--defaultColor : var(--BlueColor);color : var(--WhiteColor)">
-            <h2>Master</h2>
-            <p>Plant biotechnology for plant improvement</p>
-            <p>University of Science | Rabat</p>
-            <p> <b>2023</b></p>
-            <img src="images/master.png" alt="master">
-
-            <div class="downloadLink">
-                <img src="images/telechargements.png" alt="download">
-                <a href="PFE final corrigé.pdf"> download and examine my project</a>
-            </div>
-
-            <p class="logo poetsenFont">M</p>
-        </div>
-        <div class="card" style="--defaultColor : var(--BlackColor);color : var(--WhiteColor)">
-            <h2>Licence</h2>
-            <p>Biology, Neuroscience speciality</p>
-            <p>University of Science | Rabat</p>
-            <p> <b>2020</b> </p>
-            <img src="images/licence.png" alt="licence">
-
-            <div class="downloadLink">
-                <img src="images/telechargements.png" alt="download">
-                <a href="pfe Microbiome et Cancer cervical v2.pdf"> download and examine my project</a>
-            </div>
-
-            <p class="logo poetsenFont">M</p>
-        </div>
-        <div class="card border">
-            <h2>Qualities</h2>
-            <p>Expertise in Plant Biotechnology</p>
-            <p>Research Skills</p>
-            <p>Critical Thinking</p>
-            <p>Technical Proficiency</p>
-            <p>Teamwork and Collaboration</p>
-            <p>Communication Skills</p>
-            <p>Attention to Detail</p>
-            <p>Adaptability and Flexibility</p>
-            <p>Leadership Abilities</p>
-            <p>Passion for Plant Biotechnology</p>
-            <p class="logo poetsenFont">M</p>
-        </div>
-    </div>
-
-    <div class="ThirdPage">
-
-        <div class="profExperience card" style="--defaultColor : var(--BlackColor);color : var(--WhiteColor)">
-            <h2>Professionnal Experience</h2>
-            <p>Training in National Institut for Agronomical Research (INRA)</p>
-            <p>Rabat | Morocco</p>
-            <p> <b>2022</b> </p>
-            <img src="images/InraCert.jpg" alt="document proof">
-            <div class="downloadLink">
-                <img src="images/telechargements.png" alt="download">
-                <a href="InraCert.pdf"> pdf proof</a>
-            </div>
-            <p class="logo poetsenFont">M</p>
-        </div>
-        <div class="EngCertificat card border">
-            <h2>English Certificat</h2>
-            <a href="https://cert.efset.org/Mvcjnt">click on <b>this text</b> to view the certificat</a>
-            <img src="images/EngCert.png" alt="eng cert">
-            <div class="downloadLink">
-                <img src="images/telechargements.png" alt="download">
-                <a href="EF SET Certificate.pdf"> pdf proof</a>
-            </div>
-            <p class="logo poetsenFont">M</p>
-        </div>
-
-    </div>
-
-    <div class="Footer">
-        <div>
-            <img src="images/calendrier.png" alt="date">
-            <p>15 . 10 . 1998</p>
-        </div>
-        <div>
-            <img src="images/telephone.png" alt="phone">
-            <p>06 39 11 90 41</p>
-        </div>
-        <div>
-            <img src="images/mail.png" alt="mail">
-            <p>s.mehdi.assakrem@gmail.com</p>
-        </div>
-        <div>
-            <img src="images/pin.png" alt="address">
-            <p>Avenue Bouregregue, appt 30 imm 2, sala al jadida</p>
-        </div>
-        <div>
-            <img src="images/star.png" alt="country">
-            <p>sala, Morocco</p>
-        </div>
-    </div>
-
-</body>
-
-<script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { collection, addDoc, doc, setDoc, getDocs, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-        apiKey: "AIzaSyDMReaOr92zpBNHstITg83ZRvZOnhqq-6Y",
-        authDomain: "testprojectuserviews.firebaseapp.com",
-        projectId: "testprojectuserviews",
-        storageBucket: "testprojectuserviews.appspot.com",
-        messagingSenderId: "239644535493",
-        appId: "1:239644535493:web:b5835b99a9f42f80a01eac",
-        measurementId: "G-0CXELBE7KM"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    const db = getFirestore(app);
-
-    let MyIP = "";
-
-    fetch('https://api.ipify.org?format=json')
-        .then(response => response.json())
-        .then(data => {
-            MyIP = data.ip;
-            // console.log(data.ip);
-        })
-        .catch(error => {
-            console.log('Error:', error);
-        });
-
-
-
-    let myCollection = collection(db, "users");
-
-    const querySnapshot = await getDocs(myCollection);
-    // querySnapshot.forEach((doc) => {
-    //     console.log(doc.data());
-    // });
-
-    let Data = {
-        dateOfEntry: Timestamp.fromDate(new Date()),
-        Ip: MyIP
-    }
-
-    async function addNewDocument(testData){
-        let newDoc = await addDoc(myCollection,testData);
-    }
-
-    async function updateDocument(documentId, newData){
-        let updatedDoc = await setDoc(doc(db, "users", documentId), newData);
-    }
-
-    addNewDocument(Data);
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F6F4EF">
+<title>Mehdi Assakrem — Microbiology Lab Technician &amp; Plant Biotechnologist</title>
+<meta name="description" content="Mehdi Assakrem — Microbiology Laboratory Technician (AmanysPharma, 2025–2026: bioburden, sterility, media preparation) and M.Sc. Plant Biotechnology. Open to laboratory, customer service and administrative roles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1A14'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23D6B25E' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>#preloader{display:none}#dust,.grain{display:none}</style></noscript>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mehdi Assakrem","jobTitle":"Microbiology Laboratory Technician","email":"mailto:s.mehdi.assakrem@gmail.com","telephone":"+212639119041","url":"https://assakrem.github.io/","birthDate":"1998-10-15","address":{"@type":"PostalAddress","addressLocality":"Salé","addressCountry":"MA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Mohammed V University — Faculty of Sciences, Rabat"},"knowsAbout":["QC Microbiology","Sterility Testing","Bioburden Testing","Culture Media Preparation","Aseptic Technique","GMP","Environmental Monitoring","Plant Biotechnology","Customer Service","Administration"],"knowsLanguage":["Arabic","French","English"]}
 </script>
+<style>
+:root{
+  --paper:#F6F4EF; --paper2:#EDEAE2; --paper3:#E3DFD4; --card:#FBFAF6;
+  --ink:#1D1A14; --ink2:#4C463B; --mut:#837A6A; --line:#D9D3C4; --line2:#C9C2B0;
+  --gold:#B08A3E; --gold2:#D6B25E; --gold3:#8A6A2C; --goldhi:#F0DCA0; --goldwash:rgba(176,138,62,.07);
+  --leaf:#2F5D43; --leaf2:#5F8A6B; --amber:#B97A2E; --rust:#A8502F; --steel:#5B7285;
+  --night:#171410; --night2:#221D15;
+  --ggrad:linear-gradient(105deg,#8A6A2C 0%,#C9A44E 38%,#F0DCA0 52%,#B08A3E 78%,#8A6A2C 100%);
+  --ggradhi:linear-gradient(105deg,#C9A44E,#F5E6B8 50%,#D6B25E);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Outfit',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',monospace;
+  --ease:cubic-bezier(.22,.9,.24,1); --easeio:cubic-bezier(.7,0,.2,1);
+  --headH:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold) var(--paper2);scrollbar-width:thin}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold2);color:var(--night)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold3));border:2px solid var(--paper2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+html.lock,html.lock body{overflow:hidden}
+html.cursor-on,html.cursor-on *{cursor:none!important}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.sec{padding:130px 0;position:relative;scroll-margin-top:calc(var(--headH) + 20px)}
+.mono{font-family:var(--mono)}
+.gtext{background:var(--ggrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtext-hi{background:var(--ggradhi);-webkit-background-clip:text;background-clip:text;color:transparent}
+.u{background-image:linear-gradient(var(--gold),var(--gold));background-size:0% 1px;background-position:left calc(100% - 1px);background-repeat:no-repeat;transition:background-size .45s var(--ease)}
+.u:hover{background-size:100% 1px}
+svg.ic{width:20px;height:20px;flex:none}
+.grain{position:fixed;inset:-40px;z-index:5;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+#dust{position:fixed;inset:0;z-index:4;pointer-events:none}
+#preloader{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:transform .85s var(--easeio);border-bottom:1px solid var(--gold)}
+#preloader.done{transform:translateY(-101%)}
+.pre-in{text-align:center;transition:opacity .4s ease}
+#preloader.done .pre-in{opacity:0}
+.pre-seal{width:110px;height:110px;margin:0 auto 18px;position:relative}
+.pre-seal svg{width:100%;height:100%;overflow:visible}
+.pre-seal circle{fill:none;stroke:url(#gGold);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s var(--easeio) forwards}
+.pre-ma{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:34px;color:var(--ink)}
+.pre-ma em{font-style:italic;color:var(--gold3)}
+.pre-row{display:flex;justify-content:space-between;width:230px;margin:0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.pre-row b{color:var(--gold3);font-weight:500}
+.pre-bar{width:230px;height:1px;background:var(--line);margin:12px auto 0;position:relative;overflow:hidden}
+.pre-bar i{position:absolute;inset:0;background:var(--ggrad);transform-origin:left;transform:scaleX(0)}
+#curDot,#curRing{position:fixed;top:0;left:0;z-index:150;pointer-events:none;border-radius:50%;opacity:0}
+#curDot{width:6px;height:6px;background:var(--gold);margin:-3px 0 0 -3px}
+#curRing{width:36px;height:36px;border:1px solid rgba(176,138,62,.65);margin:-18px 0 0 -18px;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background-color .3s,border-color .3s}
+#curRing.on{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(214,178,94,.1);border-color:var(--gold2)}
+#curRing.txt{width:3px;height:26px;margin:-13px 0 0 -1.5px;border-radius:2px;background:var(--gold);border-color:transparent}
+html.cursor-on #curDot,html.cursor-on #curRing{opacity:1}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:120;background:var(--ggrad);transform-origin:left;transform:scaleX(0)}
+#hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--headH);transition:background-color .4s,box-shadow .4s,border-color .4s;border-bottom:1px solid transparent}
+#hdr.scrolled{background:rgba(246,244,239,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(176,138,62,.35);box-shadow:0 12px 40px -18px rgba(29,26,20,.18)}
+.hdr-in{max-width:1400px;margin:0 auto;height:100%;padding:0 40px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-seal{width:38px;height:38px;flex:none}
+.brand-txt{line-height:1.25}
+.brand-txt b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--ink)}
+.brand-txt span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--gold3)}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:6px 2px;position:relative;transition:color .3s;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ggrad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover{color:var(--gold3)}
+.nav a:hover::after,.nav a.act::after{transform:scaleX(1)}
+.nav a.act{color:var(--gold3)}
+.nav a.act::before{content:"✦";position:absolute;left:-12px;top:5px;font-size:8px;color:var(--gold)}
+.hdr-cta{display:flex;align-items:center;gap:14px;margin-left:6px}
+.cv-wrap{position:relative}
+#cvMenu{position:absolute;top:calc(100% + 12px);right:0;width:264px;background:var(--card);border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(29,26,20,.25);padding:8px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.35s var(--ease);z-index:110}
+#cvMenu.open{opacity:1;visibility:visible;transform:none}
+#cvMenu::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--ggrad)}
+.cv-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 12px;text-align:left;transition:background-color .25s;border-radius:2px}
+.cv-item:hover{background:var(--goldwash)}
+.cv-item svg{color:var(--gold3)}
+.cv-item b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--ink)}
+.cv-item span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mut)}
+#burger{display:none;width:42px;height:42px;border:1px solid var(--line2);align-items:center;justify-content:center;color:var(--ink);transition:border-color .3s,color .3s}
+#burger:hover{border-color:var(--gold);color:var(--gold3)}
+#mnav{position:fixed;inset:0;z-index:140;background:var(--night);color:var(--paper);display:flex;flex-direction:column;padding:24px 28px 30px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .65s var(--easeio),visibility 0s .65s}
+#mnav.open{clip-path:inset(0 0 0% 0);visibility:visible;transition:clip-path .65s var(--easeio)}
+.mnav-top{display:flex;justify-content:space-between;align-items:center}
+.mnav-top .brand-txt b{color:var(--paper)}
+#mClose{width:44px;height:44px;border:1px solid rgba(214,178,94,.4);display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+.mnav-links{margin:auto 0;display:flex;flex-direction:column;gap:2px}
+.mnav-links a{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(26px,6.4vh,40px);line-height:1.15;padding:6px 0;border-bottom:1px solid rgba(214,178,94,.14);opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;transition-delay:0s}
+#mnav.open .mnav-links a{opacity:1;transform:none;transition-delay:calc(.18s + var(--i)*.06s)}
+.mnav-links a i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold2)}
+.mnav-links a:hover{color:var(--gold2)}
+.mnav-foot{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(246,244,239,.55);text-transform:uppercase}
+.mnav-foot a{color:var(--gold2)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:16px 26px;border:1px solid var(--gold);color:var(--gold3);background:transparent;overflow:hidden;transition:color .35s,border-color .35s,background-color .35s,transform .3s var(--ease);white-space:nowrap}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .6s var(--ease);pointer-events:none}
+.btn:hover::after{left:130%}
+.btn:hover{border-color:var(--gold2)}
+.btn-primary{background:var(--ink);color:var(--goldhi);border-color:var(--ink)}
+.btn-primary:hover{background:var(--gold3);border-color:var(--gold3);color:#FFF9E8}
+.btn-ghost{border-color:var(--line2);color:var(--ink2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold3);background:var(--goldwash)}
+.btn-sm{padding:11px 18px;font-size:10px}
+.btn .ic{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);background:var(--card);padding:7px 11px;border-radius:2px}
+.chip .ic{width:12px;height:12px;color:var(--gold3)}
+.chip-gold{border-color:rgba(176,138,62,.5);color:var(--gold3);background:var(--goldwash)}
+html.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rvl{transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--easeio);transition-delay:var(--d,0s)}
+html.js .rvl.in{transform:scaleX(1)}
+html.js .rvv{transform:scaleY(0);transform-origin:top;transition:transform 1.4s var(--easeio);transition-delay:var(--d,0s)}
+html.js .rvv.in{transform:scaleY(1)}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+body.ready .hero-art .dr,.go .dr{animation:draw 1.7s var(--easeio) forwards;animation-delay:calc(.4s + var(--i,0)*.13s)}
+.berries circle{opacity:0}
+body.ready .hero-art .berries circle,.go .berries circle{animation:fadein .8s ease forwards;animation-delay:calc(1.4s + var(--i,0)*.1s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(95,138,107,.5)}55%{box-shadow:0 0 0 9px rgba(95,138,107,0)}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.shead{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.s-index{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold3);white-space:nowrap}
+.s-rule{flex:1;height:1px;background:var(--ggrad);opacity:.55}
+.s-tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+h2.s-title{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.08;letter-spacing:-.01em;margin-bottom:18px}
+h2.s-title em{font-style:italic;font-weight:400}
+.s-sub{max-width:640px;color:var(--ink2);font-size:16.5px;margin-bottom:60px}
+#home{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--headH) + 30px);overflow:hidden;background:
+ radial-gradient(52% 44% at 82% 18%,rgba(214,178,94,.14),transparent 70%),
+ radial-gradient(40% 36% at 8% 86%,rgba(95,138,107,.09),transparent 70%),var(--paper)}
+.hero-wm{position:absolute;top:-4%;right:-2%;font-family:var(--serif);font-style:italic;font-size:clamp(140px,24vw,360px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(176,138,62,.28);opacity:.5;pointer-events:none;user-select:none}
+.hero-rail{position:absolute;left:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--mut);text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.hero-rail::before{content:"";width:1px;height:74px;background:var(--ggrad)}
+.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;width:100%;max-width:1320px;margin:0 auto;padding:30px 48px 60px}
+.hero-kick{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--gold3);text-transform:uppercase;margin-bottom:30px}
+.hero-kick::before{content:"";width:44px;height:1px;background:var(--ggrad)}
+.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(52px,8.4vw,118px);line-height:.98;letter-spacing:-.015em;text-transform:uppercase}
+.hero-title .mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero-title .ln{display:block}
+html.js .hero-title .ln{transform:translateY(112%);transition:transform 1.1s var(--easeio)}
+body.ready .hero-title .ln{transform:none}
+.hero-title .mask:nth-child(2) .ln{transition-delay:.12s}
+.hero-title .it{font-style:italic;font-weight:400;text-transform:none}
+.hero-role{display:flex;align-items:center;gap:16px;margin:26px 0 8px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,28px);color:var(--gold3)}
+.hero-role .ic{width:22px;height:22px;color:var(--gold)}
+.hero-role::after{content:"";flex:0 0 54px;height:1px;background:var(--ggrad)}
+.hero-role2{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:0 0 22px 38px}
+.hero-p{max-width:540px;color:var(--ink2);font-size:16.5px;margin-bottom:34px}
+.hero-p b{font-weight:500;color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:38px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.status-pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);border:1px solid rgba(47,93,67,.35);background:rgba(95,138,107,.08);padding:7px 12px;border-radius:99px}
+.status-pill i{width:7px;height:7px;border-radius:50%;background:var(--leaf2);animation:pulse 2.2s infinite}
+html.js .he{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+body.ready .he{opacity:1;transform:none}
+.hero-art{position:relative;justify-self:center;width:min(400px,100%);margin-top:10px}
+.branch{position:absolute;top:-64px;left:-118px;width:150%;height:auto;pointer-events:none;z-index:0}
+.branch .ring{transform-origin:285px 350px;animation:spin 90s linear infinite}
+.arch{position:relative;z-index:1;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;border:1px solid var(--gold);background:var(--paper3)}
+.arch::before{content:"";position:absolute;inset:9px;border:1px solid rgba(214,178,94,.65);border-radius:999px 999px 3px 3px;z-index:3;pointer-events:none}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:sepia(.14) saturate(.92) contrast(1.04) brightness(1.02)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(214,178,94,.1),transparent 34%,transparent 72%,rgba(29,26,20,.24));z-index:2;pointer-events:none}
+.arch-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(170deg,var(--paper2),var(--paper3));color:var(--gold3)}
+.arch-fallback b{font-family:var(--serif);font-style:italic;font-size:84px;font-weight:400}
+.arch-fallback span{font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mut)}
+.noimg .arch img{display:none}
+.noimg .arch-fallback{display:flex}
+.arch-plate{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line2);border-top:0;background:var(--card);padding:12px 16px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.arch-plate b{color:var(--gold3);font-weight:500}
+.badge{position:absolute;z-index:4;left:-44px;bottom:36px;width:128px;height:128px;filter:drop-shadow(0 14px 24px rgba(29,26,20,.18))}
+.badge .spin{transform-origin:60px 60px;animation:spin 26s linear infinite}
+.hero-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.34em;color:var(--mut);text-transform:uppercase}
+.hero-cue i{width:1px;height:44px;background:var(--ggrad);animation:cue 2.1s var(--easeio) infinite}
+.marquee{border-top:1px solid rgba(176,138,62,.4);border-bottom:1px solid rgba(176,138,62,.4);background:var(--card);overflow:hidden;position:relative}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-list{display:flex;align-items:center;flex:none;padding:16px 0}
+.mq-list span{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink2);padding:0 26px;white-space:nowrap}
+.mq-list i{font-style:normal;color:var(--gold);font-size:13px}
+@keyframes mq{to{transform:translateX(-50%)}}
+#profile{background:var(--paper)}
+.prof-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:76px;align-items:start}
+.prof-left{position:sticky;top:calc(var(--headH) + 40px)}
+.prof-meta{margin-top:34px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line2)}
+.prof-meta div{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.prof-meta span{color:var(--mut)}
+.prof-meta b{font-weight:500;color:var(--ink);text-align:right}
+.sig{margin-top:38px;font-family:var(--serif);font-style:italic;font-size:32px;color:var(--gold3)}
+.sig svg{display:block;width:190px;height:14px;margin-top:2px;overflow:visible}
+.sig path{fill:none;stroke:url(#gGold);stroke-width:1.4}
+.prof-right p{font-size:17.5px;color:var(--ink2);margin-bottom:26px;max-width:640px}
+.prof-right p b{font-weight:500;color:var(--ink)}
+.pull{margin:38px 0;padding:6px 0 6px 28px;border-left:2px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.4;color:var(--ink)}
+.pull small{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.24em;color:var(--gold3);text-transform:uppercase}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.fact{border:1px solid var(--line);background:var(--card);padding:20px 22px;position:relative;transition:border-color .35s,transform .35s var(--ease)}
+.fact:hover{border-color:var(--gold);transform:translateY(-3px)}
+.fact::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.fact span{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;margin-bottom:9px}
+.fact span .ic{width:13px;height:13px;color:var(--gold3)}
+.fact b{font-weight:400;font-size:15px;color:var(--ink);line-height:1.5}
+.fact a{color:var(--gold3)}
+.counters{margin-top:96px;border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr)}
+.count{padding:34px 26px 6px;border-left:1px solid var(--line);position:relative}
+.count:first-child{border-left:0;padding-left:0}
+.count::before{content:"";position:absolute;top:-1px;left:0;width:34px;height:1px;background:var(--ggrad)}
+.count b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.4vw,58px);line-height:1;color:var(--gold3)}
+.count span{display:block;margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;line-height:1.8}
+#experience{background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%)}
+.xp-line{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin:26px 0 64px;padding-top:26px}
+.xp-line::before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:var(--ggrad)}
+.xp-stop{position:relative}
+.xp-stop::before{content:"";position:absolute;top:-26px;left:0;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--gold3);transform:translateY(.5px)}
+.xp-stop::after{content:"";position:absolute;top:-23px;left:3px;width:5px;height:5px;border-radius:50%;background:var(--gold2)}
+.xp-stop b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--gold3);white-space:nowrap}
+.xp-stop span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;line-height:1.9;display:block}
+.xp-stop.now b{color:var(--leaf)}
+.xp-stop.now::before{border-color:var(--leaf2)}
+.xp-stop.now::after{background:var(--leaf2);animation:pulse 2.2s infinite}
+.xp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:stretch}
+.xp-side{display:flex;flex-direction:column;gap:26px}
+.xp-side .avail{flex:1}
+.job{position:relative;background:var(--card);border:1px solid var(--line2);padding:46px;overflow:hidden;transition:border-color .4s,box-shadow .5s}
+.job:hover{border-color:var(--gold);box-shadow:0 34px 60px -30px rgba(138,106,44,.3)}
+.job-ghost{position:absolute;right:-8px;bottom:-30px;font-family:var(--serif);font-weight:600;font-size:118px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(176,138,62,.3);opacity:.5;pointer-events:none;user-select:none}
+.job h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.18;margin:16px 0 10px;max-width:480px}
+.job .t-inst{margin-bottom:20px}
+.job p{color:var(--ink2);font-size:15.5px;max-width:560px;margin-bottom:22px;position:relative}
+.job-sm{padding:32px 34px}
+.job-sm h3{font-size:21px;margin:12px 0 8px}
+.job-sm p{font-size:14px;margin-bottom:18px}
+.duties{margin:4px 0 24px;border-top:1px solid var(--line)}
+.duty{display:flex;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line2);font-size:14.5px;color:var(--ink2);line-height:1.6}
+.duty .ic{width:15px;height:15px;color:var(--leaf2);margin-top:4px}
+.duty b{font-weight:500;color:var(--ink)}
+.job-note{display:flex;align-items:center;gap:9px;margin-top:20px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.job-note .ic{width:13px;height:13px;color:var(--gold3)}
+.avail{position:relative;background:linear-gradient(160deg,var(--night2),var(--night));color:var(--paper);border:1px solid var(--gold3);padding:40px;display:flex;flex-direction:column;overflow:hidden}
+.avail::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--ggrad)}
+.avail .status-pill{color:#9CC4A6;border-color:rgba(95,138,107,.5);background:rgba(95,138,107,.12);align-self:flex-start}
+.avail h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:22px 0 12px}
+.avail h3 em{font-style:italic;font-weight:400}
+.avail p{color:rgba(246,244,239,.72);font-size:14.5px;margin-bottom:22px}
+.avail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.avail-tags span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(214,178,94,.35);padding:6px 10px;border-radius:2px}
+.avail .btn{margin-top:auto;align-self:flex-start;border-color:var(--gold2);color:var(--goldhi)}
+.avail .btn:hover{background:var(--gold3);color:#FFF9E8}
+#expertise{background:var(--paper2)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.tab{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--line2);color:var(--ink2);background:var(--card);transition:.3s;border-radius:2px}
+.tab .ic{width:15px;height:15px;color:var(--gold3)}
+.tab i{font-style:normal;color:var(--gold3);font-size:9.5px;border:1px solid rgba(176,138,62,.4);border-radius:99px;padding:2px 8px}
+.tab:hover{border-color:var(--gold);color:var(--gold3)}
+.tab.act{background:var(--ink);border-color:var(--ink);color:var(--goldhi)}
+.tab.act .ic{color:var(--gold2)}
+.tab.act i{color:var(--gold2);border-color:rgba(214,178,94,.5)}
+.qlist{border-bottom:1px solid var(--line2)}
+.q-row{border-top:1px solid var(--line2);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.q-row.pre{opacity:0;transform:translateY(12px)}
+.q-head{display:grid;grid-template-columns:64px 46px 1fr 44px;align-items:center;width:100%;text-align:left;padding:22px 10px;gap:8px;transition:background-color .35s;position:relative}
+.q-head:hover{background:linear-gradient(90deg,var(--goldwash),transparent 70%)}
+.q-num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mut);transition:color .3s}
+.q-head:hover .q-num,.q-row.open .q-num{color:var(--gold3)}
+.q-ic{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold3);transition:border-color .3s,background-color .3s}
+.q-ic .ic{width:16px;height:16px}
+.q-row.open .q-ic{border-color:var(--gold);background:var(--goldwash)}
+.q-title{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.2vw,26px);line-height:1.2;transition:transform .4s var(--ease),color .3s}
+.q-head:hover .q-title{transform:translateX(8px);color:var(--gold3)}
+.q-tog{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;justify-self:end;color:var(--ink2);transition:transform .45s var(--ease),border-color .3s,color .3s}
+.q-tog .ic{width:14px;height:14px}
+.q-row.open .q-tog{transform:rotate(45deg);border-color:var(--gold);color:var(--gold3)}
+.q-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.q-row.open .q-panel{grid-template-rows:1fr}
+.q-panel-in{overflow:hidden;min-height:0}
+.q-panel p{padding:0 60px 26px 118px;max-width:780px;color:var(--ink2);font-size:15.5px}
+.q-panel p b{color:var(--gold3);font-weight:500}
+#creed{position:relative;background:radial-gradient(70% 120% at 50% 0%,var(--night2),var(--night));color:var(--paper);padding:150px 0;overflow:hidden;border-top:1px solid var(--gold3);border-bottom:1px solid var(--gold3);scroll-margin-top:var(--headH)}
+#helix{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(120%,1100px);height:auto;opacity:.5;pointer-events:none}
+.creed-in{position:relative;text-align:center;max-width:940px;margin:0 auto;padding:0 28px}
+.creed-in .ic{width:26px;height:26px;color:var(--gold2);margin:0 auto 26px}
+.creed-kick{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:30px}
+.creed-q{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,4.6vw,52px);line-height:1.24}
+.creed-sub{margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:rgba(246,244,239,.5);text-transform:uppercase}
+#roles{background:var(--paper)}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);padding:36px 32px;overflow:hidden;transition:transform .5s var(--ease),border-color .35s,box-shadow .5s}
+.role-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(138,106,44,.4)}
+.role-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--ggrad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.role-card:hover::before{transform:scaleX(1)}
+.role-letter{position:absolute;top:14px;right:20px;font-family:var(--serif);font-style:italic;font-size:74px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(176,138,62,.35);opacity:.55;pointer-events:none;user-select:none}
+.role-ic{width:52px;height:52px;border:1px solid rgba(176,138,62,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold3);background:var(--goldwash);margin-bottom:22px}
+.role-ic .ic{width:22px;height:22px}
+.role-kick{font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--gold3);text-transform:uppercase;margin-bottom:10px}
+.role-card h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.2;margin-bottom:12px}
+.role-card>p{font-size:14.5px;color:var(--ink2);line-height:1.7;margin-bottom:20px}
+.role-roles{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.role-ev{border-top:1px solid var(--line);margin-bottom:26px}
+.role-ev div{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:13px;color:var(--ink2);line-height:1.55}
+.role-ev .ic{width:13px;height:13px;color:var(--leaf2);margin-top:3px}
+.role-card .btn{margin-top:auto;align-self:flex-start}
+#education{background:linear-gradient(180deg,var(--paper2),var(--paper))}
+.timeline{position:relative;padding-left:70px;margin-top:10px}
+.tl-stem{position:absolute;left:22px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold2),var(--gold3))}
+.tl-sprout{position:absolute;left:11px;top:-16px;width:23px;height:23px;color:var(--gold3)}
+.t-item{position:relative;margin-bottom:44px}
+.t-item:last-child{margin-bottom:0}
+.t-node{position:absolute;left:-53px;top:44px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--gold3)}
+.t-node::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--ggrad)}
+.t-card{position:relative;background:var(--card);border:1px solid var(--line2);padding:42px 46px;display:grid;grid-template-columns:1fr auto;gap:34px;overflow:hidden;transition:border-color .4s,transform .5s var(--ease),box-shadow .5s}
+.t-card:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 34px 60px -30px rgba(138,106,44,.35)}
+.t-card::before,.t-card::after{content:"";position:absolute;width:18px;height:18px;transition:width .4s var(--ease),height .4s var(--ease);pointer-events:none}
+.t-card::before{top:8px;left:8px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.t-card::after{bottom:8px;right:8px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold)}
+.t-card:hover::before,.t-card:hover::after{width:34px;height:34px}
+.t-level{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.t-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,33px);line-height:1.15;margin-bottom:12px;max-width:520px}
+.t-inst{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold3);text-transform:uppercase;margin-bottom:18px}
+.t-inst .ic{width:14px;height:14px}
+.t-card p{color:var(--ink2);font-size:15.5px;max-width:560px;margin-bottom:22px}
+.t-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.t-year{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(56px,6vw,86px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);align-self:start;user-select:none}
+.t-item:last-child .t-card{margin-left:7%}
+#archive{background:var(--paper2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.fbtn{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--line2);color:var(--ink2);background:var(--card);transition:.3s;border-radius:2px}
+.fbtn i{font-style:normal;color:var(--gold3);margin-left:6px}
+.fbtn:hover{border-color:var(--gold);color:var(--gold3)}
+.fbtn.act{background:var(--ink);border-color:var(--ink);color:var(--goldhi)}
+.fbtn.act i{color:var(--gold2)}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);padding:28px;min-height:252px;transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .35s,box-shadow .5s}
+.doc.pre{opacity:0;transform:translateY(16px)}
+.doc:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(138,106,44,.4)}
+.doc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--ggrad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.doc:hover::before{transform:scaleX(1)}
+.doc-top{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.doc-ic{width:38px;height:38px;border:1px solid rgba(176,138,62,.5);background:var(--goldwash);display:flex;align-items:center;justify-content:center;color:var(--gold3)}
+.doc-ic .ic{width:17px;height:17px}
+.doc-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--gold3);text-transform:uppercase}
+.doc-size{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--mut)}
+.doc h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;margin-bottom:10px}
+.doc p{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-bottom:22px}
+.doc-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold3)}
+.doc-link .ic{width:13px;height:13px;transition:transform .35s var(--ease)}
+.doc:hover .doc-link .ic{transform:translate(3px,-3px)}
+.arch-note{display:flex;align-items:center;gap:10px;margin-top:34px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.arch-note .ic{width:14px;height:14px;color:var(--leaf2)}
+#contact{background:var(--paper)}
+.ct-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:70px;align-items:start}
+.ct-lede{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.1;margin-bottom:22px}
+.ct-lede em{font-style:italic;font-weight:400}
+.ct-open{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.ct-mail{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.ct-mail a{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,29px);color:var(--ink);word-break:break-all;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 1px;background-position:left bottom;background-repeat:no-repeat;transition:color .3s,background-size .45s var(--ease)}
+.ct-mail a:hover{color:var(--gold3);background-size:38% 1px}
+.icon-btn{width:42px;height:42px;flex:none;border:1px solid var(--line2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);transition:.3s}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold3);background:var(--goldwash)}
+.icon-btn .ic{width:16px;height:16px}
+.ct-rows{border-top:1px solid var(--line2);margin-bottom:38px}
+.ct-row{display:flex;align-items:center;gap:18px;padding:19px 4px;border-bottom:1px solid var(--line)}
+.ct-row .ic{width:18px;height:18px;color:var(--gold3)}
+.ct-row span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;width:92px;flex:none}
+.ct-row b{font-weight:400;font-size:15.5px;color:var(--ink)}
+.ct-row a b:hover{color:var(--gold3)}
+.ct-row .icon-btn{width:34px;height:34px;margin-left:auto}
+.ct-row .icon-btn .ic{width:13px;height:13px}
+.form-card{background:var(--card);border:1px solid var(--line2);padding:40px;position:relative}
+.form-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:var(--ggrad)}
+.form-card h3{font-family:var(--serif);font-weight:500;font-size:25px;margin-bottom:6px}
+.form-card>p{font-size:13.5px;color:var(--mut);margin-bottom:28px}
+.field{margin-bottom:22px}
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--gold3);text-transform:uppercase;margin-bottom:9px}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:9px 2px 12px;font-family:var(--sans);font-weight:400;font-size:16px;color:var(--ink);transition:border-color .3s;border-radius:0;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:#B3AC9D;font-weight:300}
+.field.err input,.field.err textarea{border-bottom-color:var(--rust)}
+.f-err{display:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--rust);margin-top:7px}
+.field.err .f-err{display:block}
+.form-note{display:flex;gap:9px;align-items:flex-start;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;line-height:1.8;color:var(--amber);margin:18px 0 0;text-transform:uppercase}
+.form-note .ic{width:13px;height:13px;flex:none;margin-top:2px}
+.form-ok{display:none;align-items:center;gap:10px;margin-top:18px;padding:13px 15px;border:1px solid rgba(47,93,67,.4);background:rgba(95,138,107,.1);color:var(--leaf);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.form-ok.show{display:flex}
+.form-ok .ic{width:14px;height:14px}
+#sendBtn{width:100%;justify-content:center}
+footer{position:relative;background:var(--paper3);border-top:1px solid var(--gold);overflow:hidden}
+.ft-word{font-family:var(--serif);font-weight:600;font-size:clamp(90px,15.5vw,230px);line-height:.82;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(138,106,44,.35);user-select:none;pointer-events:none;transform:translateY(.12em);opacity:.6}
+.ft-bar{position:relative;border-top:1px solid var(--line2);background:var(--card)}
+.ft-in{max-width:1320px;margin:0 auto;padding:26px 48px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ft-in .brand-txt b{font-size:10px}
+.ft-copy{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.ft-clock{margin-left:auto;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold3);text-transform:uppercase}
+.ft-clock .ic{width:14px;height:14px}
+.ft-links{display:flex;align-items:center;gap:18px}
+.ft-links a{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink2);text-transform:uppercase}
+.ft-links a:hover{color:var(--gold3)}
+#toTop{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold3);transition:.35s;background:var(--card)}
+#toTop:hover{background:var(--ink);color:var(--goldhi);border-color:var(--ink)}
+#toTop .ic{width:16px;height:16px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,80px);z-index:160;background:var(--night);color:var(--paper);border:1px solid var(--gold3);border-left:3px solid var(--gold2);padding:15px 22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:11px;opacity:0;transition:transform .5s var(--ease),opacity .5s;max-width:calc(100vw - 40px);pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#toast .ic{width:15px;height:15px;color:var(--gold2)}
+#toast.ok{border-left-color:var(--leaf2)}
+#toast.ok .ic{color:var(--leaf2)}
+#toast.bad{border-left-color:var(--rust)}
+#toast.bad .ic{color:var(--rust)}
+@media (max-width:1120px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:36px}
+  .nav{gap:13px}
+  .nav a{font-size:9.5px;letter-spacing:.11em}
+  .prof-grid{gap:48px}
+  .roles-grid{gap:14px}
+  .role-card{padding:30px 24px}
+}
+@media (max-width:960px){
+  .nav{display:none}
+  #burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;padding-top:16px;gap:70px}
+  .hero-art{margin-top:0;width:min(360px,86%)}
+  .branch{left:-90px;top:-52px}
+  .hero-rail{display:none}
+  .hero-cue{display:none}
+  #home{padding-bottom:40px}
+  .prof-grid{grid-template-columns:1fr;gap:56px}
+  .prof-left{position:static}
+  .counters{grid-template-columns:1fr 1fr;row-gap:26px}
+  .count:nth-child(3){border-left:0;padding-left:0}
+  .xp-grid,.ct-grid{grid-template-columns:1fr}
+  .roles-grid{grid-template-columns:1fr}
+  .role-card{min-height:0}
+  .docs{grid-template-columns:1fr 1fr}
+  .t-item:last-child .t-card{margin-left:0}
+  .t-card{grid-template-columns:1fr;padding:34px 30px}
+  .t-year{position:absolute;top:26px;right:26px;font-size:52px;opacity:.6}
+  .q-panel p{padding-left:10px;padding-right:10px}
+  .sec{padding:96px 0}
+  .xp-line{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .xp-line::before{display:none}
+  .xp-stop{padding-top:16px}
+  .xp-stop::before{top:0}
+  .xp-stop::after{top:3px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 22px}
+  .hdr-in{padding:0 20px;gap:16px}
+  .hdr-cta .btn{display:none}
+  .hero-grid{padding:20px 22px 40px}
+  .hero-title{font-size:clamp(46px,13.5vw,72px)}
+  .hero-wm{font-size:150px;top:-2%;right:-6%}
+  .hero-role2{margin-left:0}
+  .hero-role::after{display:none}
+  .badge{left:-14px;bottom:26px;width:104px;height:104px}
+  .branch{left:-64px;top:-40px;width:135%}
+  .facts{grid-template-columns:1fr}
+  .counters{grid-template-columns:1fr 1fr}
+  .count{padding:26px 14px 4px}
+  .timeline{padding-left:44px}
+  .tl-stem{left:12px}
+  .tl-sprout{left:1px}
+  .t-node{left:-37px}
+  .t-card{padding:28px 22px}
+  .t-level{padding-right:64px}
+  .t-year{font-size:42px;top:20px;right:18px}
+  .q-head{grid-template-columns:38px 1fr 38px;padding:18px 4px}
+  .q-ic{display:none}
+  .docs{grid-template-columns:1fr}
+  .xp-line{grid-template-columns:1fr 1fr}
+  .job{padding:30px 22px}
+  .job-sm{padding:26px 22px}
+  .avail{padding:30px 24px}
+  .job-ghost{font-size:84px;bottom:-20px}
+  .form-card{padding:28px 22px}
+  .ft-in{padding:22px;gap:16px}
+  .ft-clock{margin-left:0;width:100%;order:5}
+  .mq-list span{font-size:17px;padding:0 18px}
+  .ct-row{flex-wrap:wrap}
+  .ct-row span{width:78px}
+  #creed{padding:110px 0}
+  .tab{padding:12px 14px;font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html.js .rv,html.js .he,html.js .hero-title .ln{opacity:1;transform:none}
+  html.js .rvl,html.js .rvv{transform:none}
+  .dr{stroke-dasharray:none;stroke-dashoffset:0}
+  .berries circle{opacity:1}
+  #dust,#curDot,#curRing{display:none}
+}
+</style>
+</head>
+<body>
+<!-- ══════════ SVG SPRITE ══════════ -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A6A2C"/><stop offset=".45" stop-color="#D6B25E"/><stop offset=".55" stop-color="#F0DCA0"/><stop offset="1" stop-color="#B08A3E"/>
+    </linearGradient>
+    <linearGradient id="gHelix" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A6A2C"/><stop offset=".5" stop-color="#F0DCA0"/><stop offset="1" stop-color="#C9A44E"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C6 17 4.5 9 12 3c7.5 6 6 14 0 18Z"/><path d="M12 20V9M12 13.5 8.6 11M12 15.5l3.4-2.5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M11 3v5.2L5.8 16.6A2 2 0 0 0 7.5 20h9a2 2 0 0 0 1.7-3.4L13 8.2V3"/><path d="M8.2 14h7.6"/></symbol>
+  <symbol id="i-mind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m14.8 9.2-1.9 4.9-3.7 1.7 1.9-4.9z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16.3 14.3c2.5.4 4.2 2.5 4.2 5.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4.5V6a1 1 0 0 1 1-1Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-flex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V8h-4.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4.5c4-2 8 2 12 0v8.5c-4 2-8-2-12 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.4-4.6-9-9c-1-3 1-6.4 4.4-6.4 2 0 3.6 1 4.6 2.6 1-1.6 2.6-2.6 4.6-2.6 3.4 0 5.4 3.4 4.4 6.4-1.6 4.4-9 9-9 9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12.5 12.5 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.2 20 4 13.8 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15h-.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M6 12l6-6 6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h7.5L19 7v14.5H7Z"/><path d="M14 2.5V7h5M10 12h6M10 15.5h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.6 3 14.4 0 17M12 3.5c-3 2.6-3 14.4 0 17"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="1.5"/><path d="M4 10.5h16M8 3.5v4M16 3.5v4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7.5 21l4.5-2.5L16.5 21l-1.3-7.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 20.5 4l-7.5 17-2.5-7z"/><path d="M10.5 14 20.5 4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7 10l5 5 5-5M4.5 20h15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 7 4.5 7c0 4.5 3 6.5 7.5 6Z"/><path d="M12 13c0-3.5 2.5-5.5 7-5.5 0 4-2.5 5.8-7 5.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2 2.4"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6M10 2.5v4l-3 2.5v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9l-3-2.5v-4"/><path d="M7 13.5h10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5.5Z"/><path d="m9 11.5 2 2 4-4.5"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2M3 12h13a2.5 2.5 0 1 1-2.4 3.2M3 16h7a2 2 0 1 1-1.9 2.6"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="17.5" rx="1.5"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 21 21"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5v.5M15 9.5v.5"/></symbol>
+</svg>
 
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-in">
+    <div class="pre-seal">
+      <svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="52" pathLength="1"/></svg>
+      <div class="pre-ma">M<em>·</em>A</div>
+    </div>
+    <div class="pre-row"><span>Preparing specimen</span><b id="prePct">000</b></div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+  </div>
+</div>
+
+<div id="curDot" aria-hidden="true"></div>
+<div id="curRing" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#home" aria-label="Mehdi Assakrem — home">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#gGold)" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="15" fill="none" stroke="#B08A3E" stroke-width=".5" opacity=".6"/>
+        <text x="20" y="25" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="14" fill="#8A6A2C">MA</text>
+      </svg>
+      <span class="brand-txt"><b>MEHDI ASSAKREM</b><span>MICROBIOLOGY · PLANT BIOTECH</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#profile" data-nav="profile">Profile</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#roles" data-nav="roles">Roles</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a href="#archive" data-nav="archive">Archive</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr-cta">
+      <div class="cv-wrap">
+        <button class="btn btn-primary btn-sm" id="cvBtn" aria-haspopup="true" aria-expanded="false" data-mag>
+          <svg class="ic"><use href="#i-download"/></svg>Download CV
+        </button>
+        <div id="cvMenu" role="menu" aria-label="CV options">
+          <a class="cv-item" role="menuitem" href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-doc"/></svg><span><b>English CV + Certificate</b><span>PDF · 102 KB</span></span>
+          </a>
+          <a class="cv-item" role="menuitem" href="https://assakrem.github.io/CVenFrancais_compressed.pdf" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-doc"/></svg><span><b>CV en Français</b><span>PDF · 109 KB</span></span>
+          </a>
+          <button class="cv-item" role="menuitem" id="vcardBtn" type="button">
+            <svg class="ic"><use href="#i-award"/></svg><span><b>Save contact card</b><span>VCARD · .VCF</span></span>
+          </button>
+        </div>
+      </div>
+      <button id="burger" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ MOBILE MENU ══════════ -->
+<div id="mnav" aria-hidden="true">
+  <div class="mnav-top">
+    <span class="brand-txt"><b>MEHDI ASSAKREM</b><span style="color:#D6B25E">MICROBIOLOGY · PLANT BIOTECH</span></span>
+    <button id="mClose" aria-label="Close menu"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="mnav-links" aria-label="Mobile">
+    <a href="#profile" style="--i:0"><i>01</i>Profile</a>
+    <a href="#experience" style="--i:1"><i>02</i>Experience</a>
+    <a href="#expertise" style="--i:2"><i>03</i>Expertise</a>
+    <a href="#roles" style="--i:3"><i>04</i>Roles</a>
+    <a href="#education" style="--i:4"><i>05</i>Education</a>
+    <a href="#archive" style="--i:5"><i>06</i>Archive</a>
+    <a href="#contact" style="--i:6"><i>07</i>Contact</a>
+  </nav>
+  <div class="mnav-foot">
+    <a href="mailto:s.mehdi.assakrem@gmail.com">s.mehdi.assakrem@gmail.com</a>
+    <a href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf" target="_blank" rel="noopener">CV ↓</a>
+    <span>Salé · Morocco</span>
+  </div>
+</div>
+
+<main>
+<!-- ══════════ HERO ══════════ -->
+<section id="home">
+  <span class="hero-wm" data-plx="-0.05" aria-hidden="true">N°01</span>
+  <span class="hero-rail" aria-hidden="true">34.05° N — 6.79° W · Salé · Morocco</span>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kick he" style="--d:.15s">Portfolio · Specimen N°01 — Rabat–Salé</p>
+      <h1 class="hero-title">
+        <span class="mask"><span class="ln">Mehdi</span></span>
+        <span class="mask"><span class="ln it gtext">Assakrem</span></span>
+      </h1>
+      <p class="hero-role he" style="--d:.35s"><svg class="ic"><use href="#i-flask"/></svg>Microbiology Laboratory Technician</p>
+      <p class="hero-role2 he" style="--d:.42s">M.Sc. Plant Biotechnology · Plant Improvement</p>
+      <p class="hero-p he" style="--d:.5s">Fourteen months of pharmaceutical quality control at <b>AmanysPharma</b> — bioburden, sterility and media preparation — backed by a research Master's in <b>Plant Biotechnology</b>. Precise in the lab, clear with people, reliable with records.</p>
+      <div class="hero-cta he" style="--d:.6s">
+        <a class="btn btn-primary" href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf" target="_blank" rel="noopener" data-mag><svg class="ic"><use href="#i-download"/></svg>Download CV</a>
+        <a class="btn btn-ghost" href="#experience" data-mag><svg class="ic"><use href="#i-down"/></svg>Explore experience</a>
+      </div>
+      <div class="hero-meta he" style="--d:.7s">
+        <span class="status-pill"><i></i>Open to opportunities</span>
+        <span class="chip chip-gold"><svg class="ic"><use href="#i-flask"/></svg>AmanysPharma · 2025–26</span>
+        <span class="chip"><svg class="ic"><use href="#i-award"/></svg>M.Sc · 2023</span>
+        <span class="chip"><svg class="ic"><use href="#i-globe"/></svg>EF SET English</span>
+      </div>
+    </div>
+    <div class="hero-art he" style="--d:.5s">
+      <svg class="branch" viewBox="0 0 560 700" aria-hidden="true" data-plx="0.06">
+        <circle class="ring" cx="285" cy="350" r="265" fill="none" stroke="#B08A3E" stroke-width="1" stroke-dasharray="2 9" opacity=".4"/>
+        <g fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-linecap="round">
+          <path class="dr" style="--i:0" pathLength="1" d="M285 675C272 560 296 470 278 372 264 296 276 210 292 128 298 96 302 70 300 42"/>
+          <path class="dr" style="--i:1" pathLength="1" d="M281 612C340 596 392 552 408 492 352 502 300 546 281 612Z"/>
+          <path class="dr" style="--i:2" pathLength="1" d="M281 612C330 578 372 540 404 496"/>
+          <path class="dr" style="--i:2" pathLength="1" d="M280 524C220 508 170 466 156 404 212 416 262 458 280 524Z"/>
+          <path class="dr" style="--i:3" pathLength="1" d="M280 524C232 490 192 452 160 408"/>
+          <path class="dr" style="--i:3" pathLength="1" d="M280 436C336 420 382 380 396 322 344 332 298 372 280 436Z"/>
+          <path class="dr" style="--i:4" pathLength="1" d="M280 436C324 404 362 368 392 326"/>
+          <path class="dr" style="--i:4" pathLength="1" d="M276 350C222 336 178 298 166 242 216 252 258 290 276 350Z"/>
+          <path class="dr" style="--i:5" pathLength="1" d="M276 350C234 320 198 286 170 246"/>
+          <path class="dr" style="--i:5" pathLength="1" d="M282 266C330 252 368 218 380 168 336 176 298 210 282 266Z"/>
+          <path class="dr" style="--i:6" pathLength="1" d="M282 266C318 238 350 208 376 172"/>
+          <path class="dr" style="--i:6" pathLength="1" d="M286 190C240 178 204 148 194 100 236 108 270 138 286 190Z"/>
+          <path class="dr" style="--i:7" pathLength="1" d="M286 190C250 164 222 136 198 104"/>
+          <path class="dr" style="--i:7" pathLength="1" d="M300 42C288 24 288 8 300 2 312 8 312 24 300 42Z"/>
+        </g>
+        <g class="berries" fill="#D6B25E">
+          <circle style="--i:0" cx="283" cy="588" r="4"/><circle style="--i:1" cx="279" cy="500" r="3.4"/>
+          <circle style="--i:2" cx="280" cy="412" r="3.4"/><circle style="--i:3" cx="277" cy="326" r="3"/>
+          <circle style="--i:4" cx="284" cy="242" r="3"/><circle style="--i:5" cx="290" cy="166" r="2.6"/>
+        </g>
+      </svg>
+      <div class="arch" id="archBox">
+        <img id="portrait" src="https://assakrem.github.io/imagepersonnellePNG.png" alt="Portrait of Mehdi Assakrem" loading="eager">
+        <div class="arch-fallback"><b>M·A</b><span>SPECIMEN 01</span></div>
+      </div>
+      <div class="arch-plate"><span><b>Fig. 01</b> — M. Assakrem</span><span>Rabat · Morocco</span></div>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circPath" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="#FBFAF6" stroke="#B08A3E" stroke-width="1"/>
+        <circle cx="60" cy="60" r="33" fill="none" stroke="#D6B25E" stroke-width=".7"/>
+        <g class="spin">
+          <text font-family="'IBM Plex Mono',monospace" font-size="9.3" letter-spacing="1.5" fill="#8A6A2C">
+            <textPath href="#circPath">MICROBIOLOGY · QC · PLANT BIOTECHNOLOGY ·</textPath>
+          </text>
+        </g>
+        <use href="#i-flask" x="47" y="47" width="26" height="26" color="#8A6A2C"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-cue he" style="--d:.9s"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+<!-- ══════════ 01 PROFILE ══════════ -->
+<section id="profile" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 01 )</span><span class="s-rule rvl"></span><span class="s-tag">The Scientist</span></div>
+    <div class="prof-grid">
+      <div class="prof-left">
+        <h2 class="s-title rv" style="--d:.05s">Rooted in science,<br><em class="gtext">trusted in practice.</em></h2>
+        <div class="prof-meta rv" style="--d:.15s">
+          <div><span>Full name</span><b>Mehdi Assakrem</b></div>
+          <div><span>Latest role</span><b>Microbiology Lab Technician</b></div>
+          <div><span>Company</span><b>AmanysPharma · 2025–26</b></div>
+          <div><span>Degree</span><b>M.Sc · Plant Biotechnology</b></div>
+          <div><span>Status</span><b style="color:var(--leaf)">Available for work</b></div>
+        </div>
+        <div class="sig rv" style="--d:.25s">M. Assakrem
+          <svg viewBox="0 0 190 14" aria-hidden="true"><path class="dr" pathLength="1" d="M2 9C40 3 78 12 118 6 146 2 168 5 188 8"/></svg>
+        </div>
+      </div>
+      <div class="prof-right">
+        <p class="rv">I am a <b>microbiology laboratory technician</b> and plant biotechnology graduate. At <b>AmanysPharma</b> I spent fourteen months in pharmaceutical quality control — running bioburden and sterility tests, preparing and sterilizing culture media, and keeping every record GMP-clean, from October 2025 to November 2026.</p>
+        <p class="rv" style="--d:.1s">Before the cleanroom, I earned a research Master's in <b>Plant Biotechnology for Plant Improvement</b> in Rabat, trained at <b>INRA</b>, and defended two theses spanning plant cells and the human microbiome. That path taught me to ask careful questions, follow methods exactly, and communicate results clearly — at the bench, at a desk, or across a counter.</p>
+        <blockquote class="pull rv" style="--d:.15s">"Precision in the lab. Clarity with people. Reliability on paper."<small>— Working credo</small></blockquote>
+        <div class="facts">
+          <div class="fact rv" style="--d:.05s"><span><svg class="ic"><use href="#i-pin"/></svg>Based in</span><b>Salé Al Jadida, Salé — Morocco</b></div>
+          <div class="fact rv" style="--d:.1s"><span><svg class="ic"><use href="#i-flask"/></svg>Experience</span><b>14 months · Pharmaceutical QC microbiology</b></div>
+          <div class="fact rv" style="--d:.15s"><span><svg class="ic"><use href="#i-cal"/></svg>Born</span><b>15 · 10 · 1998</b></div>
+          <div class="fact rv" style="--d:.2s"><span><svg class="ic"><use href="#i-globe"/></svg>Languages</span><b>Arabic · French · <a class="u" href="https://assakrem.github.io/EF%20SET%20Certificate.pdf" target="_blank" rel="noopener">English (EF SET)</a></b></div>
+          <div class="fact rv" style="--d:.25s"><span><svg class="ic"><use href="#i-leaf"/></svg>Focus</span><b>QC microbiology · Plant biotechnology</b></div>
+          <div class="fact rv" style="--d:.3s"><span><svg class="ic"><use href="#i-send"/></svg>Open to</span><b>Laboratory · Customer service · Administration</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="counters">
+      <div class="count rv"><b><span data-count="14">00</span></b><span>Months of pharma<br>QC practice</span></div>
+      <div class="count rv" style="--d:.08s"><b><span data-count="2">00</span></b><span>Defended research<br>theses</span></div>
+      <div class="count rv" style="--d:.16s"><b><span data-count="3">00</span></b><span>Institutions · Amanys<br>INRA · University</span></div>
+      <div class="count rv" style="--d:.24s"><b><span data-count="18">00</span></b><span>Indexed core<br>competencies</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 EXPERIENCE ══════════ -->
+<section id="experience" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 02 )</span><span class="s-rule rvl"></span><span class="s-tag">Industry &amp; Research</span></div>
+    <h2 class="s-title rv">Science, <em class="gtext">practised daily.</em></h2>
+    <p class="s-sub rv" style="--d:.1s">From university laboratories to a pharmaceutical cleanroom — fourteen months of routine QC microbiology, executed to method and documented to standard.</p>
+    <div class="xp-line rv" style="--d:.15s">
+      <div class="xp-stop"><b>2020</b><span>Licence defended<br>Biology · Neuroscience</span></div>
+      <div class="xp-stop"><b>2022</b><span>Research training<br>INRA · Rabat</span></div>
+      <div class="xp-stop"><b>2023</b><span>Master defended<br>Plant Biotechnology</span></div>
+      <div class="xp-stop"><b>2025–26</b><span>QC Microbiology<br>AmanysPharma</span></div>
+      <div class="xp-stop now"><b>Now</b><span>Open · Lab / Service<br>/ Administration</span></div>
+    </div>
+    <div class="xp-grid">
+      <article class="job rv" data-hover>
+        <span class="job-ghost" aria-hidden="true">QC</span>
+        <div class="t-level"><span class="chip chip-gold"><svg class="ic"><use href="#i-flask"/></svg>Pharmaceutical QC — Oct 2025 → Nov 2026</span><span class="chip">14 months</span></div>
+        <h3>Microbiology Laboratory Technician</h3>
+        <p class="t-inst"><svg class="ic"><use href="#i-pin"/></svg>AmanysPharma · Morocco</p>
+        <p>Full-scope routine microbiology in a pharmaceutical quality-control laboratory — every test executed to method, every result traceable, every day held to GMP discipline.</p>
+        <div class="duties">
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>Bioburden testing</b> — enumeration on raw materials, in-process and finished-product samples using membrane filtration and plate-count methods.</span></div>
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>Sterility testing</b> — aseptic execution in controlled cleanroom conditions, incubation, reading and interpretation against pharmacopoeial practice.</span></div>
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>Culture media preparation</b> — compounding, sterilization, growth-promotion checks, storage and expiry control of every batch of media.</span></div>
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>Environmental monitoring</b> — settle and contact plates, active air sampling and purified-water points supporting cleanroom control.</span></div>
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>Equipment &amp; sterilization</b> — autoclave cycles, incubators, balances and pH meters operated, verified and logged.</span></div>
+          <div class="duty"><svg class="ic"><use href="#i-check"/></svg><span><b>GMP documentation</b> — worksheets, logbooks and records kept GDP-clean and ALCOA+ true; deviations flagged and escalated.</span></div>
+        </div>
+        <div class="t-tags"><span class="chip">GMP</span><span class="chip">GDP</span><span class="chip">Aseptic Technique</span><span class="chip">USP / EP Awareness</span><span class="chip">Data Integrity</span></div>
+        <p class="job-note"><svg class="ic"><use href="#i-award"/></svg>Work certificate &amp; professional references available on request</p>
+      </article>
+      <div class="xp-side">
+        <article class="job job-sm rv" style="--d:.1s" data-hover>
+          <span class="chip chip-gold"><svg class="ic"><use href="#i-leaf"/></svg>Research Training — 2022</span>
+          <h3>National Institute for Agricultural Research</h3>
+          <p class="t-inst"><svg class="ic"><use href="#i-pin"/></svg>INRA · Rabat, Morocco</p>
+          <p>Immersion in Morocco's leading public agronomic research institute — laboratory routine, scientific method and the discipline of institutional science.</p>
+          <a class="btn btn-ghost btn-sm" href="https://assakrem.github.io/InraCert.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-award"/></svg>View certificate</a>
+        </article>
+        <aside class="avail rv" style="--d:.18s">
+          <span class="status-pill"><i></i>Available now</span>
+          <h3>Open to <em class="gtext-hi">opportunities</em></h3>
+          <p>Laboratory &amp; QC roles, customer service, and administrative positions — the same precision, offered to whichever door you open. In Morocco or abroad.</p>
+          <div class="avail-tags"><span>QC Microbiology</span><span>Lab Technician</span><span>Customer Service</span><span>Administration</span></div>
+          <a class="btn" href="#contact" data-mag><svg class="ic"><use href="#i-send"/></svg>Start a conversation</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 EXPERTISE ══════════ -->
+<section id="expertise" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 03 )</span><span class="s-rule rvl"></span><span class="s-tag">Capability Index</span></div>
+    <h2 class="s-title rv">Eighteen competencies, <em class="gtext">three disciplines.</em></h2>
+    <p class="s-sub rv" style="--d:.1s">Laboratory craft, research rigour and people-and-paper reliability — switch discipline to browse the index. Select any line to read more.</p>
+    <div class="tabs rv" style="--d:.15s" role="tablist" aria-label="Competency disciplines" id="tabs">
+      <button class="tab act" role="tab" id="tab-lab" aria-selected="true" aria-controls="qlist" data-g="0"><svg class="ic"><use href="#i-flask"/></svg>Laboratory &amp; QC<i>8</i></button>
+      <button class="tab" role="tab" id="tab-sci" aria-selected="false" aria-controls="qlist" data-g="1"><svg class="ic"><use href="#i-search"/></svg>Research &amp; Science<i>5</i></button>
+      <button class="tab" role="tab" id="tab-svc" aria-selected="false" aria-controls="qlist" data-g="2"><svg class="ic"><use href="#i-smile"/></svg>Service &amp; Administration<i>5</i></button>
+    </div>
+    <div class="qlist rv" id="qlist" role="tabpanel" aria-labelledby="tab-lab" style="--d:.2s">
+      <noscript><p style="padding:20px 0;color:#4C463B">Sterility Testing · Bioburden &amp; Microbial Limits · Culture Media Preparation · Aseptic Technique &amp; Cleanroom Discipline · Environmental &amp; Water Monitoring · GMP &amp; Data Integrity · Laboratory Equipment &amp; Safety · QC Documentation &amp; Reporting · Plant Biotechnology · Research Design · Critical Thinking · Learning Agility · Scientific Communication · Customer Service · Administrative Organization · Teamwork · Attention to Detail · Leadership</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CREED INTERLUDE ══════════ -->
+<section id="creed" class="go-watch">
+  <svg id="helix" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="creed-in">
+    <svg class="ic rv"><use href="#i-flask"/></svg>
+    <p class="creed-kick rv" style="--d:.1s">Field Note · N°01 — On Cells &amp; Quality</p>
+    <p class="creed-q rv" style="--d:.2s"><span class="gtext-hi">"From a single cell,<br>a safer batch — and a better harvest."</span></p>
+    <p class="creed-sub rv" style="--d:.3s">Mehdi Assakrem · Working philosophy</p>
+  </div>
+</section>
+
+<!-- ══════════ 04 ROLES ══════════ -->
+<section id="roles" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 04 )</span><span class="s-rule rvl"></span><span class="s-tag">Where I Fit</span></div>
+    <h2 class="s-title rv">One profile, <em class="gtext">three doors.</em></h2>
+    <p class="s-sub rv" style="--d:.1s">Hire the same precision for the bench, the counter or the office — every track below is backed by real practice, not promises.</p>
+    <div class="roles-grid">
+      <article class="role-card rv" data-hover>
+        <span class="role-letter" aria-hidden="true">A</span>
+        <span class="role-ic"><svg class="ic"><use href="#i-flask"/></svg></span>
+        <p class="role-kick">Track A — The Bench</p>
+        <h3>Laboratory &amp; Quality</h3>
+        <p>Fourteen months of GMP-clean microbiology plus a research Master's: I run the test, respect the method, and document it right the first time.</p>
+        <div class="role-roles"><span class="chip">QC Microbiology Technician</span><span class="chip">Laboratory Analyst</span><span class="chip">QA Assistant</span><span class="chip">Lab Coordinator</span></div>
+        <div class="role-ev">
+          <div><svg class="ic"><use href="#i-check"/></svg>Bioburden, sterility &amp; media preparation at AmanysPharma</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>M.Sc. research discipline · two defended theses</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>GMP / GDP documentation &amp; data integrity</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="mailto:s.mehdi.assakrem@gmail.com?subject=Opportunity%20%E2%80%94%20Laboratory%20and%20Quality"><svg class="ic"><use href="#i-send"/></svg>Pitch me for this</a>
+      </article>
+      <article class="role-card rv" style="--d:.1s" data-hover>
+        <span class="role-letter" aria-hidden="true">B</span>
+        <span class="role-ic"><svg class="ic"><use href="#i-smile"/></svg></span>
+        <p class="role-kick">Track B — The Counter</p>
+        <h3>Customer &amp; Client Services</h3>
+        <p>Science taught me to listen carefully, explain clearly and stay calm under protocol — the same skills that make customers feel looked after.</p>
+        <div class="role-roles"><span class="chip">Customer Service Rep</span><span class="chip">Client Support Agent</span><span class="chip">Pharmacy / Front Desk</span><span class="chip">Call Center Advisor</span></div>
+        <div class="role-ev">
+          <div><svg class="ic"><use href="#i-check"/></svg>Trilingual — Arabic · French · EF SET-certified English</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>Clear scientific communication &amp; reporting</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>Patience, precision and a service mindset</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="mailto:s.mehdi.assakrem@gmail.com?subject=Opportunity%20%E2%80%94%20Customer%20Service"><svg class="ic"><use href="#i-send"/></svg>Pitch me for this</a>
+      </article>
+      <article class="role-card rv" style="--d:.2s" data-hover>
+        <span class="role-letter" aria-hidden="true">C</span>
+        <span class="role-ic"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+        <p class="role-kick">Track C — The Office</p>
+        <h3>Administration &amp; Operations</h3>
+        <p>GMP trained me to keep flawless records, follow procedures and never lose a detail — exactly what a well-run office needs.</p>
+        <div class="role-roles"><span class="chip">Administrative Assistant</span><span class="chip">Documentation Officer</span><span class="chip">Data Entry &amp; Records</span><span class="chip">Operations Coordinator</span></div>
+        <div class="role-ev">
+          <div><svg class="ic"><use href="#i-check"/></svg>GDP logbooks, worksheets &amp; batch records</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>Scheduling, inventory &amp; correspondence discipline</div>
+          <div><svg class="ic"><use href="#i-check"/></svg>Reliable ownership and follow-through</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="mailto:s.mehdi.assakrem@gmail.com?subject=Opportunity%20%E2%80%94%20Administration"><svg class="ic"><use href="#i-send"/></svg>Pitch me for this</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 EDUCATION ══════════ -->
+<section id="education" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 05 )</span><span class="s-rule rvl"></span><span class="s-tag">Academic Roots</span></div>
+    <h2 class="s-title rv">A continuous stem<br>of <em class="gtext">biological science.</em></h2>
+    <p class="s-sub rv" style="--d:.1s">Two degrees, two defended theses — from neurons and the human microbiome to the cellular engineering of plants.</p>
+    <div class="timeline">
+      <span class="tl-stem rvv"></span>
+      <svg class="tl-sprout" aria-hidden="true"><use href="#i-sprout"/></svg>
+      <article class="t-item rv">
+        <span class="t-node" aria-hidden="true"></span>
+        <div class="t-card" data-hover>
+          <div>
+            <div class="t-level"><span class="chip chip-gold">Master of Science — Bac+5</span><span class="chip">Graduated</span></div>
+            <h3>Plant Biotechnology for Plant Improvement</h3>
+            <p class="t-inst"><svg class="ic"><use href="#i-pin"/></svg>Faculty of Sciences · Mohammed V University — Rabat</p>
+            <p>A research master's dedicated to improving plants through biotechnology: understanding cellular and molecular mechanisms, then translating them into strategies for stronger, better-yielding crops.</p>
+            <div class="t-tags"><span class="chip">Plant Improvement</span><span class="chip">Plant Biotechnology</span><span class="chip">In Vitro Culture</span><span class="chip">Research Methodology</span></div>
+            <a class="btn btn-ghost" href="https://assakrem.github.io/PFE%20final%20corrig%C3%A9.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Read the master thesis · PDF 2.6 MB</a>
+          </div>
+          <span class="t-year" aria-hidden="true">2023</span>
+        </div>
+      </article>
+      <article class="t-item rv" style="--d:.1s">
+        <span class="t-node" aria-hidden="true"></span>
+        <div class="t-card" data-hover>
+          <div>
+            <div class="t-level"><span class="chip chip-gold">Licence — Bac+3</span><span class="chip">Graduated</span></div>
+            <h3>Biology — Neuroscience Speciality</h3>
+            <p class="t-inst"><svg class="ic"><use href="#i-pin"/></svg>Faculty of Sciences · Mohammed V University — Rabat</p>
+            <p>A broad biological foundation with a speciality in neuroscience, capped by a research project exploring the human microbiome and its relationship with cervical cancer.</p>
+            <div class="t-tags"><span class="chip">Biology</span><span class="chip">Neuroscience</span><span class="chip">Microbiome</span><span class="chip">Oncology</span></div>
+            <a class="btn btn-ghost" href="https://assakrem.github.io/pfe%20Microbiome%20et%20Cancer%20cervical%20v2.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Read the licence thesis · PDF 1.2 MB</a>
+          </div>
+          <span class="t-year" aria-hidden="true">2020</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 ARCHIVE ══════════ -->
+<section id="archive" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 06 )</span><span class="s-rule rvl"></span><span class="s-tag">The Archive</span></div>
+    <h2 class="s-title rv">Every claim, <em class="gtext">documented.</em></h2>
+    <p class="s-sub rv" style="--d:.1s">Original files, hosted and verifiable — both CVs, both theses and both certificates. The AmanysPharma work certificate is available on request.</p>
+    <div class="filters rv" style="--d:.15s" role="group" aria-label="Filter documents">
+      <button class="fbtn act" data-f="all">All documents<i>6</i></button>
+      <button class="fbtn" data-f="cv">CVs<i>2</i></button>
+      <button class="fbtn" data-f="thesis">Theses<i>2</i></button>
+      <button class="fbtn" data-f="cert">Certificates<i>2</i></button>
+    </div>
+    <div class="docs rv" id="docs" style="--d:.2s">
+      <noscript>
+        <p style="color:#4C463B">Documents: <a href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf">CV (English)</a> · <a href="https://assakrem.github.io/CVenFrancais_compressed.pdf">CV (Français)</a> · <a href="https://assakrem.github.io/PFE%20final%20corrig%C3%A9.pdf">Master thesis</a> · <a href="https://assakrem.github.io/pfe%20Microbiome%20et%20Cancer%20cervical%20v2.pdf">Licence thesis</a> · <a href="https://assakrem.github.io/EF%20SET%20Certificate.pdf">EF SET certificate</a> · <a href="https://assakrem.github.io/InraCert.pdf">INRA certificate</a></p>
+      </noscript>
+    </div>
+    <p class="arch-note rv"><svg class="ic"><use href="#i-check"/></svg>All documents are originals, hosted on this site's public repository</p>
+  </div>
+</section>
+
+<!-- ══════════ 07 CONTACT ══════════ -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="shead rv"><span class="s-index">( 07 )</span><span class="s-rule rvl"></span><span class="s-tag">Correspondence</span></div>
+    <div class="ct-grid">
+      <div>
+        <h2 class="ct-lede rv">Let's build something<br><em class="gtext">reliable.</em></h2>
+        <div class="ct-open rv" style="--d:.05s">
+          <span class="chip chip-gold"><svg class="ic"><use href="#i-flask"/></svg>Laboratory &amp; QC</span>
+          <span class="chip chip-gold"><svg class="ic"><use href="#i-smile"/></svg>Customer Service</span>
+          <span class="chip chip-gold"><svg class="ic"><use href="#i-clipboard"/></svg>Administration</span>
+        </div>
+        <div class="ct-mail rv" style="--d:.1s">
+          <a href="mailto:s.mehdi.assakrem@gmail.com">s.mehdi.assakrem@gmail.com</a>
+          <button class="icon-btn" data-copy="s.mehdi.assakrem@gmail.com" aria-label="Copy email address"><svg class="ic"><use href="#i-copy"/></svg></button>
+        </div>
+        <div class="ct-rows rv" style="--d:.15s">
+          <div class="ct-row"><svg class="ic"><use href="#i-phone"/></svg><span>Phone</span><a href="tel:+212639119041"><b class="u">+212 6 39 11 90 41</b></a><button class="icon-btn" data-copy="+212639119041" aria-label="Copy phone number"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+          <div class="ct-row"><svg class="ic"><use href="#i-pin"/></svg><span>Based in</span><b>Avenue Bouregreg, Appt 30, Imm 2 — Salé Al Jadida, Salé, Morocco</b></div>
+          <div class="ct-row"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span><a href="https://github.com/assakrem" target="_blank" rel="noopener"><b class="u">github.com/assakrem</b></a></div>
+          <div class="ct-row"><svg class="ic"><use href="#i-doc"/></svg><span>CV</span><b><a class="u" href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf" target="_blank" rel="noopener" style="color:var(--gold3)">English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a class="u" href="https://assakrem.github.io/CVenFrancais_compressed.pdf" target="_blank" rel="noopener" style="color:var(--gold3)">Français</a></b></div>
+        </div>
+        <button class="btn btn-ghost rv" style="--d:.2s" id="vcardBtn2" data-mag><svg class="ic"><use href="#i-download"/></svg>Save contact card (.vcf)</button>
+      </div>
+      <form class="form-card rv" style="--d:.15s" id="ctForm" novalidate>
+        <h3>Write to me</h3>
+        <p>A short note is enough — I reply from my personal inbox.</p>
+        <div class="field" id="fldName">
+          <label for="fName">Your name</label>
+          <input id="fName" name="name" type="text" placeholder="e.g. Dr. Amina El Fassi" autocomplete="name">
+          <span class="f-err">Please enter your name (2+ characters).</span>
+        </div>
+        <div class="field" id="fldEmail">
+          <label for="fEmail">Your email</label>
+          <input id="fEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email">
+          <span class="f-err">That email address doesn't look valid.</span>
+        </div>
+        <div class="field" id="fldMsg">
+          <label for="fMsg">Message</label>
+          <textarea id="fMsg" name="message" rows="4" placeholder="A lab role, a customer-facing position, an administrative opportunity…"></textarea>
+          <span class="f-err">Tell me a little more (10+ characters).</span>
+        </div>
+        <button class="btn btn-primary" type="submit" id="sendBtn" data-mag><svg class="ic"><use href="#i-send"/></svg>Compose the email</button>
+        <p class="form-note"><svg class="ic"><use href="#i-mail"/></svg>This form opens your default mail app — nothing is stored or sent through a server.</p>
+        <div class="form-ok" id="formOk"><svg class="ic"><use href="#i-check"/></svg>Your mail app should now be open — thank you!</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="ft-word" aria-hidden="true">ASSAKREM</div>
+  <div class="ft-bar">
+    <div class="ft-in">
+      <span class="brand-txt"><b>MEHDI ASSAKREM</b><span>MICROBIOLOGY · PLANT BIOTECH</span></span>
+      <span class="ft-copy">© 2026 — Crafted with patience &amp; gold</span>
+      <span class="ft-clock"><svg class="ic"><use href="#i-clock"/></svg>Rabat · <span id="clock">--:--:--</span></span>
+      <div class="ft-links">
+        <a class="u" href="https://github.com/assakrem" target="_blank" rel="noopener">GitHub</a>
+        <a class="u" href="https://assakrem.github.io/CVEnglishWithCertifact_compressed.pdf" target="_blank" rel="noopener">CV · EN</a>
+        <button id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastMsg">Copied</span></div>
+
+<script>
+(function(){
+'use strict';
+var D=document, W=window, root=D.documentElement;
+var reduced=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePtr=W.matchMedia('(pointer: fine)').matches;
+var BASE='https://assakrem.github.io/';
+function $(s,c){return (c||D).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+/* ═════════ DATA ═════════ */
+var MARQUEE=['Sterility Testing','Bioburden Analysis','Media Preparation','Aseptic Technique','GMP Documentation','Environmental Monitoring','Plant Improvement','Customer Care'];
+var GROUPS=[
+ {id:'lab',label:'Laboratory & QC',items:[
+  {i:'i-flask',t:'Sterility Testing',d:'Aseptic execution in controlled cleanroom conditions, incubation, reading and interpretation against <b>pharmacopoeial practice (USP / EP awareness)</b> — practised daily at AmanysPharma.'},
+  {i:'i-drop',t:'Bioburden & Microbial Limits',d:'Enumeration on raw materials, in-process and finished-product samples using <b>membrane filtration and plate-count methods</b>, with clean technique and traceable counts.'},
+  {i:'i-jar',t:'Culture Media Preparation',d:'Compounding, sterilization, <b>growth-promotion checks</b>, storage and expiry control — every batch of media prepared, verified and logged.'},
+  {i:'i-shield',t:'Aseptic Technique & Cleanroom Discipline',d:'Gowning, controlled movement and contamination control in classified areas — <b>the habits that keep a sterility result trustworthy</b>.'},
+  {i:'i-wind',t:'Environmental & Water Monitoring',d:'Settle and contact plates, active air sampling and purified-water points — <b>supporting cleanroom control</b> and watching trends, not just single results.'},
+  {i:'i-clipboard',t:'GMP & Data Integrity',d:'Good Documentation Practice and <b>ALCOA+ principles</b>: worksheets, logbooks and records kept attributable, legible, contemporaneous, original and accurate.'},
+  {i:'i-gear',t:'Laboratory Equipment & Safety',d:'Autoclaves, incubators, balances and pH meters — operated, verified and logged, with <b>biosafety and waste-decontamination discipline</b>.'},
+  {i:'i-doc',t:'QC Documentation & Reporting',d:'Clear worksheets and result records, <b>deviation awareness and escalation</b> — findings communicated so the next person can act on them.'}
+ ]},
+ {id:'sci',label:'Research & Science',items:[
+  {i:'i-leaf',t:'Plant Biotechnology & Improvement',d:'A Master\u2019s-level foundation in <b>plant improvement</b> — from cellular and molecular mechanisms to applied biotechnological strategy.'},
+  {i:'i-search',t:'Research Design & Analysis',d:'Designing experiments, reviewing literature and drawing conclusions that survive scrutiny — honed across <b>two defended theses</b> and INRA training.'},
+  {i:'i-mind',t:'Critical Thinking',d:'Questioning assumptions first, testing them second, and letting <b>evidence — not habit —</b> decide the outcome.'},
+  {i:'i-flex',t:'Learning Agility',d:'From plant cells to the human microbiome to pharmaceutical QC — I move between domains, <b>learn fast</b> and stay effective when conditions change.'},
+  {i:'i-chat',t:'Scientific Communication',d:'Translating complex results into clear writing and confident presentations — in <b>Arabic, French and EF SET-certified English</b>.'}
+ ]},
+ {id:'svc',label:'Service & Administration',items:[
+  {i:'i-smile',t:'Customer Service & Client Care',d:'Listening carefully, answering clearly and staying calm under protocol — <b>a service mindset</b> shaped by trilingual communication and laboratory patience.'},
+  {i:'i-cal',t:'Administrative Organization',d:'Records, scheduling, inventory and correspondence handled with the same discipline as <b>GDP logbooks</b> — nothing lost, nothing late.'},
+  {i:'i-team',t:'Teamwork & Collaboration',d:'Research and QC are collective crafts. I contribute reliably, share credit generously and <b>elevate the people around me</b>.'},
+  {i:'i-eye',t:'Attention to Detail',d:'Because a single mislabelled sample — or a single mistyped record — can undo a season of work, <b>precision is non-negotiable</b>.'},
+  {i:'i-flag',t:'Leadership & Ownership',d:'Taking ownership of a task\u2019s direction while keeping the team <b>aligned, informed and motivated</b> — from bench to back office.'}
+ ]}
+];
+var DOCS=[
+ {cat:'cv',    tag:'CV \u00b7 English',   size:'102 KB', t:'Curriculum Vitae \u2014 English', d:'Complete English CV, bundled with the EF SET English certificate.', f:'CVEnglishWithCertifact_compressed.pdf'},
+ {cat:'cv',    tag:'CV \u00b7 Fran\u00e7ais', size:'109 KB', t:'Curriculum Vitae \u2014 Fran\u00e7ais', d:'French edition of the CV, ready for francophone applications.', f:'CVenFrancais_compressed.pdf'},
+ {cat:'thesis',tag:'Thesis \u00b7 2023',  size:'2.6 MB', t:'Master Thesis \u2014 Plant Biotechnology', d:'Final-year research project (PFE) for the M.Sc. in Plant Biotechnology for Plant Improvement.', f:'PFE final corrig\u00e9.pdf'},
+ {cat:'thesis',tag:'Thesis \u00b7 2020',  size:'1.2 MB', t:'Licence Thesis \u2014 Microbiome &amp; Cervical Cancer', d:'Bachelor research project on the microbiome\u2019s relationship with cervical cancer.', f:'pfe Microbiome et Cancer cervical v2.pdf'},
+ {cat:'cert',  tag:'Certificate',       size:'182 KB', t:'EF SET English Certificate', d:'Standardised English proficiency certification, issued by EF SET.', f:'EF SET Certificate.pdf'},
+ {cat:'cert',  tag:'Certificate \u00b7 2022', size:'111 KB', t:'INRA Training Certificate', d:'Official proof of research training at the National Institute for Agricultural Research, Rabat.', f:'InraCert.pdf'}
+];
+function docURL(f){return BASE+encodeURIComponent(f)}
+
+/* ═════════ RENDER: marquee ═════════ */
+(function(){
+ var track=$('#mqTrack'); if(!track) return;
+ var html='<div class="mq-list">'+MARQUEE.map(function(m){return '<span>'+m+'</span><i>\u2726</i>'}).join('')+'</div>';
+ track.innerHTML=html+html;
+})();
+
+/* ═════════ RENDER: expertise tabs + accordion ═════════ */
+(function(){
+ var list=$('#qlist'), tabsWrap=$('#tabs'); if(!list||!tabsWrap) return;
+ var tabs=$$('.tab',tabsWrap);
+ var offsets=[], acc=0;
+ GROUPS.forEach(function(g){offsets.push(acc);acc+=g.items.length});
+ tabs.forEach(function(tb,i){var c=$('i',tb); if(c) c.textContent=GROUPS[i].items.length});
+ function renderRows(gi){
+  var g=GROUPS[gi], html='';
+  g.items.forEach(function(q,k){
+   var num=String(offsets[gi]+k+1).padStart(2,'0');
+   var open=(k===0);
+   html+=
+   '<div class="q-row pre'+(open?' open':'')+'">'+
+    '<button class="q-head" aria-expanded="'+(open?'true':'false')+'" aria-controls="qp'+gi+'-'+k+'">'+
+      '<span class="q-num">'+num+'</span>'+
+      '<span class="q-ic"><svg class="ic"><use href="#'+q.i+'"/></svg></span>'+
+      '<span class="q-title">'+q.t+'</span>'+
+      '<span class="q-tog"><svg class="ic"><use href="#i-plus"/></svg></span>'+
+    '</button>'+
+    '<div class="q-panel" id="qp'+gi+'-'+k+'"><div class="q-panel-in"><p>'+q.d+'</p></div></div>'+
+   '</div>';
+  });
+  list.innerHTML=html;
+  list.setAttribute('aria-labelledby',tabs[gi].id);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   $$('.q-row',list).forEach(function(r){r.classList.remove('pre')});
+  })});
+ }
+ function activate(gi,focus){
+  tabs.forEach(function(tb,i){
+   var on=i===gi;
+   tb.classList.toggle('act',on);
+   tb.setAttribute('aria-selected',on?'true':'false');
+   tb.setAttribute('tabindex',on?'0':'-1');
+  });
+  renderRows(gi);
+  if(focus) tabs[gi].focus();
+ }
+ tabs.forEach(function(tb,i){
+  tb.addEventListener('click',function(){activate(i,false)});
+ });
+ tabsWrap.addEventListener('keydown',function(e){
+  var cur=tabs.findIndex(function(tb){return tb.classList.contains('act')});
+  var nxt=null;
+  if(e.key==='ArrowRight') nxt=(cur+1)%tabs.length;
+  else if(e.key==='ArrowLeft') nxt=(cur-1+tabs.length)%tabs.length;
+  else if(e.key==='Home') nxt=0;
+  else if(e.key==='End') nxt=tabs.length-1;
+  if(nxt!==null){e.preventDefault();activate(nxt,true)}
+ });
+ list.addEventListener('click',function(e){
+  var head=e.target.closest('.q-head'); if(!head) return;
+  var row=head.parentElement, wasOpen=row.classList.contains('open');
+  $$('.q-row.open',list).forEach(function(r){r.classList.remove('open');$('.q-head',r).setAttribute('aria-expanded','false')});
+  if(!wasOpen){row.classList.add('open');head.setAttribute('aria-expanded','true')}
+ });
+ activate(0,false);
+})();
+
+/* ═════════ RENDER: documents ═════════ */
+(function(){
+ var grid=$('#docs'); if(!grid) return;
+ DOCS.forEach(function(doc){
+  var el=D.createElement('article');
+  el.className='doc pre'; el.dataset.cat=doc.cat; el.setAttribute('data-hover','');
+  el.innerHTML=
+   '<div class="doc-top"><span class="doc-ic"><svg class="ic"><use href="#i-doc"/></svg></span>'+
+   '<span class="doc-tag">'+doc.tag+'</span><span class="doc-size">PDF \u00b7 '+doc.size+'</span></div>'+
+   '<h3>'+doc.t+'</h3><p>'+doc.d+'</p>'+
+   '<a class="doc-link" href="'+docURL(doc.f)+'" target="_blank" rel="noopener">Open document<svg class="ic"><use href="#i-arrow"/></svg></a>';
+  grid.appendChild(el);
+ });
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  $$('.doc',grid).forEach(function(c){c.classList.remove('pre')});
+ })});
+ $$('.fbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   $$('.fbtn').forEach(function(b){b.classList.remove('act')});
+   btn.classList.add('act');
+   var f=btn.dataset.f;
+   $$('.doc',grid).forEach(function(card){
+    var show=(f==='all'||card.dataset.cat===f);
+    if(show){
+     card.style.display=''; card.classList.add('pre');
+     requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.remove('pre')})});
+    }else{card.style.display='none'}
+   });
+  });
+ });
+})();
+
+/* ═════════ RENDER: DNA helix ═════════ */
+(function(){
+ var svg=$('#helix'); if(!svg) return;
+ var NS='http://www.w3.org/2000/svg';
+ var Wd=1440,mid=180,amp=88,k=2*Math.PI/300;
+ function strand(phase){
+  var d='';
+  for(var x=0;x<=Wd;x+=10){
+   var y=mid+amp*Math.sin(k*x+phase);
+   d+=(x===0?'M':'L')+x+' '+y.toFixed(1);
+  }
+  return d;
+ }
+ function mk(tag,attrs){
+  var el=D.createElementNS(NS,tag);
+  for(var a in attrs) el.setAttribute(a,attrs[a]);
+  svg.appendChild(el); return el;
+ }
+ for(var rx=0;rx<=Wd;rx+=30){
+  var y1=mid+amp*Math.sin(k*rx), y2=mid+amp*Math.sin(k*rx+Math.PI);
+  var sep=Math.abs(y1-y2);
+  if(sep>34){
+   mk('line',{x1:rx,y1:y1.toFixed(1),x2:rx,y2:y2.toFixed(1),stroke:'#C9A44E','stroke-width':1,opacity:(0.14+0.38*sep/(2*amp)).toFixed(2),pathLength:1,'class':'dr',style:'--i:'+(0.5+rx/Wd).toFixed(2)});
+  }
+ }
+ mk('path',{d:strand(0),fill:'none',stroke:'url(#gHelix)','stroke-width':2,pathLength:1,'class':'dr',style:'--i:0'});
+ mk('path',{d:strand(Math.PI),fill:'none',stroke:'url(#gHelix)','stroke-width':2,pathLength:1,'class':'dr',style:'--i:.25'});
+ for(var cx=0;cx<=Wd;cx+=60){
+  mk('circle',{cx:cx,cy:(mid+amp*Math.sin(k*cx)).toFixed(1),r:2.4,fill:'#D6B25E',opacity:.85});
+  mk('circle',{cx:cx,cy:(mid+amp*Math.sin(k*cx+Math.PI)).toFixed(1),r:2.4,fill:'#8A6A2C',opacity:.85});
+ }
+})();
+
+/* ═════════ TOAST ═════════ */
+var toastEl=$('#toast'), toastMsg=$('#toastMsg'), toastTimer=null;
+function toast(msg,tone){
+ if(!toastEl) return;
+ toastMsg.textContent=msg;
+ toastEl.classList.remove('ok','bad');
+ if(tone) toastEl.classList.add(tone);
+ toastEl.classList.add('on');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){toastEl.classList.remove('on')},2600);
+}
+
+/* ═════════ PRELOADER (driven by master loop) ═════════ */
+var pre=$('#preloader'), prePct=$('#prePct'), preBar=$('#preBar');
+var preStart=performance.now(), preDur=reduced?150:1250, preDone=false;
+function finishPre(){
+ if(preDone) return; preDone=true;
+ if(prePct) prePct.textContent='100';
+ if(preBar) preBar.style.transform='scaleX(1)';
+ D.body.classList.add('ready');
+ if(pre){pre.classList.add('done'); setTimeout(function(){if(pre.parentNode)pre.parentNode.removeChild(pre)},950)}
+}
+setTimeout(finishPre,2800); /* failsafe */
+
+/* ═════════ HEADER + PROGRESS ═════════ */
+var hdr=$('#hdr'), prog=$('#progress');
+function onScroll(){
+ var y=W.scrollY||0;
+ if(hdr) hdr.classList.toggle('scrolled',y>24);
+ if(prog){
+  var max=D.documentElement.scrollHeight-W.innerHeight;
+  prog.style.transform='scaleX('+(max>0?clamp(y/max,0,1):0)+')';
+ }
+}
+W.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ═════════ REVEALS + COUNTERS + ACTIVE NAV ═════════ */
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add('in','go');io.unobserve(en.target)}
+ });
+},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.rvl,.rvv,.go-watch').forEach(function(el){io.observe(el)});
+
+var cio=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(!en.isIntersecting) return;
+  cio.unobserve(en.target);
+  var el=en.target, target=parseInt(el.dataset.count,10)||0, t0=performance.now(), dur=1300;
+  if(reduced){el.textContent=String(target).padStart(2,'0');return}
+  (function step(now){
+   var p=clamp((now-t0)/dur,0,1), e=1-Math.pow(1-p,3);
+   el.textContent=String(Math.round(e*target)).padStart(2,'0');
+   if(p<1) requestAnimationFrame(step);
+  })(t0);
+ });
+},{threshold:0.5});
+$$('[data-count]').forEach(function(el){cio.observe(el)});
+
+var navLinks=$$('.nav a[data-nav]');
+var nio=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(!en.isIntersecting) return;
+  var id=en.target.id;
+  navLinks.forEach(function(a){
+   var on=a.dataset.nav===id;
+   a.classList.toggle('act',on);
+   if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+  });
+ });
+},{rootMargin:'-35% 0px -55% 0px',threshold:0});
+['home','profile','experience','expertise','creed','roles','education','archive','contact'].forEach(function(id){
+ var s=D.getElementById(id); if(s) nio.observe(s);
+});
+
+/* ═════════ MOBILE MENU ═════════ */
+var mnav=$('#mnav'), burger=$('#burger'), mClose=$('#mClose');
+function menuOpen(){
+ mnav.classList.add('open'); mnav.setAttribute('aria-hidden','false');
+ burger.setAttribute('aria-expanded','true'); root.classList.add('lock');
+ if(mClose) mClose.focus();
+}
+function menuClose(){
+ if(!mnav.classList.contains('open')) return;
+ mnav.classList.remove('open'); mnav.setAttribute('aria-hidden','true');
+ burger.setAttribute('aria-expanded','false'); root.classList.remove('lock');
+ burger.focus();
+}
+if(burger) burger.addEventListener('click',menuOpen);
+if(mClose) mClose.addEventListener('click',menuClose);
+$$('.mnav-links a').forEach(function(a){a.addEventListener('click',menuClose)});
+
+/* ═════════ CV DROPDOWN ═════════ */
+var cvBtn=$('#cvBtn'), cvMenu=$('#cvMenu'), cvWrap=cvBtn?cvBtn.parentElement:null;
+function cvClose(){
+ if(!cvMenu) return;
+ cvMenu.classList.remove('open'); cvBtn.setAttribute('aria-expanded','false');
+}
+if(cvBtn) cvBtn.addEventListener('click',function(e){
+ e.stopPropagation();
+ var open=cvMenu.classList.toggle('open');
+ cvBtn.setAttribute('aria-expanded',open?'true':'false');
+});
+D.addEventListener('click',function(e){
+ if(cvWrap && !cvWrap.contains(e.target)) cvClose();
+});
+D.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){cvClose();menuClose()}
+});
+if(cvMenu) cvMenu.addEventListener('click',function(e){
+ if(e.target.closest('.cv-item')) cvClose();
+});
+
+/* ═════════ COPY ═════════ */
+function copyText(txt){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(txt);
+ }
+ return new Promise(function(res,rej){
+  var ta=D.createElement('textarea');
+  ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  D.body.appendChild(ta); ta.select();
+  try{D.execCommand('copy')?res():rej(new Error('copy'))}catch(err){rej(err)}
+  D.body.removeChild(ta);
+ });
+}
+D.addEventListener('click',function(e){
+ var btn=e.target.closest('[data-copy]'); if(!btn) return;
+ var val=btn.dataset.copy;
+ copyText(val).then(function(){
+  toast((val.indexOf('@')>-1?'Email':'Phone number')+' copied to clipboard','ok');
+ }).catch(function(){toast('Copy failed \u2014 please copy manually','bad')});
+});
+
+/* ═════════ VCARD ═════════ */
+function downloadVCard(){
+ var v=[
+  'BEGIN:VCARD','VERSION:3.0','N:Assakrem;Mehdi;;;','FN:Mehdi Assakrem',
+  'TITLE:Microbiology Laboratory Technician \u00b7 M.Sc. Plant Biotechnology',
+  'TEL;TYPE=CELL:+212639119041',
+  'EMAIL;TYPE=INTERNET:s.mehdi.assakrem@gmail.com',
+  'ADR;TYPE=HOME:;;Avenue Bouregreg, Appt 30 Imm 2, Sal\u00e9 Al Jadida;Sal\u00e9;;;Morocco',
+  'BDAY:19981015','URL:https://assakrem.github.io/',
+  'NOTE:14 months pharmaceutical QC microbiology at AmanysPharma (Oct 2025 - Nov 2026): bioburden, sterility, media preparation. M.Sc. Plant Biotechnology for Plant Improvement - Faculty of Sciences, Rabat. Research training at INRA (2022).',
+  'END:VCARD'
+ ].join('\r\n');
+ var blob=new Blob([v],{type:'text/vcard;charset=utf-8'});
+ var url=URL.createObjectURL(blob);
+ var a=D.createElement('a'); a.href=url; a.download='Mehdi-Assakrem.vcf';
+ D.body.appendChild(a); a.click(); D.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url)},1500);
+ toast('Contact card saved \u2014 check your downloads','ok');
+}
+['vcardBtn','vcardBtn2'].forEach(function(id){
+ var b=D.getElementById(id); if(b) b.addEventListener('click',downloadVCard);
+});
+
+/* ═════════ CONTACT FORM ═════════ */
+var form=$('#ctForm');
+if(form){
+ var fName=$('#fName'), fEmail=$('#fEmail'), fMsg=$('#fMsg');
+ var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ [[fName,'fldName'],[fEmail,'fldEmail'],[fMsg,'fldMsg']].forEach(function(pair){
+  pair[0].addEventListener('input',function(){D.getElementById(pair[1]).classList.remove('err')});
+ });
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true, first=null;
+  function mark(input,wrap,valid){
+   D.getElementById(wrap).classList.toggle('err',!valid);
+   if(!valid){ok=false; if(!first) first=input}
+  }
+  mark(fName,'fldName',fName.value.trim().length>=2);
+  mark(fEmail,'fldEmail',emailRe.test(fEmail.value.trim()));
+  mark(fMsg,'fldMsg',fMsg.value.trim().length>=10);
+  if(!ok){first.focus();toast('Please complete the highlighted fields','bad');return}
+  var subject=encodeURIComponent('Portfolio \u2014 '+fName.value.trim());
+  var body=encodeURIComponent(fMsg.value.trim()+'\n\n\u2014 '+fName.value.trim()+'\n'+fEmail.value.trim());
+  W.location.href='mailto:s.mehdi.assakrem@gmail.com?subject='+subject+'&body='+body;
+  $('#formOk').classList.add('show');
+  toast('Opening your mail app\u2026','ok');
+ });
+}
+
+/* ═════════ CLOCK + BACK TO TOP ═════════ */
+var clockEl=$('#clock');
+function tickClock(){
+ if(!clockEl) return;
+ try{
+  clockEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+ }catch(err){clockEl.textContent=new Date().toTimeString().slice(0,8)}
+}
+tickClock(); setInterval(tickClock,1000);
+var toTop=$('#toTop');
+if(toTop) toTop.addEventListener('click',function(){W.scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+
+/* ═════════ PORTRAIT FALLBACK ═════════ */
+var portrait=$('#portrait'), archBox=$('#archBox');
+function noImg(){if(archBox) archBox.classList.add('noimg')}
+if(portrait){
+ portrait.addEventListener('error',noImg);
+ if(portrait.complete && portrait.naturalWidth===0) noImg();
+}
+
+/* ═════════ CURSOR + MAGNETIC ═════════ */
+var useCursor=finePtr && !reduced && W.innerWidth>960;
+var dot=$('#curDot'), ring=$('#curRing');
+var mx=W.innerWidth/2, my=W.innerHeight/2, rx=mx, ry=my;
+if(useCursor){
+ root.classList.add('cursor-on');
+ D.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ var hoverSel='a,button,[data-hover],input,textarea,select,label';
+ D.addEventListener('pointerover',function(e){
+  var t=e.target.closest(hoverSel);
+  ring.classList.toggle('on',!!t);
+  ring.classList.toggle('txt',!!t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'));
+ });
+ $$('[data-mag]').forEach(function(el){
+  el.addEventListener('pointermove',function(e){
+   var r=el.getBoundingClientRect();
+   var dx=clamp((e.clientX-(r.left+r.width/2))*0.22,-7,7);
+   var dy=clamp((e.clientY-(r.top+r.height/2))*0.22,-6,6);
+   el.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+  });
+  el.addEventListener('pointerleave',function(){el.style.transform=''});
+ });
+}
+
+/* ═════════ PARALLAX ═════════ */
+var plx=$$('[data-plx]').map(function(el){return {el:el,f:parseFloat(el.dataset.plx)||0,cur:0}});
+var plxEnabled=!reduced;
+
+/* ═════════ POLLEN DUST ═════════ */
+var canvas=$('#dust'), ctx=canvas?canvas.getContext('2d'):null;
+var dust=[], dustW=0, dustH=0, dpr=1, hidden=false;
+function sizeDust(){
+ if(!canvas) return;
+ dpr=Math.min(W.devicePixelRatio||1,1.75);
+ dustW=W.innerWidth; dustH=W.innerHeight;
+ canvas.width=Math.round(dustW*dpr); canvas.height=Math.round(dustH*dpr);
+ canvas.style.width=dustW+'px'; canvas.style.height=dustH+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ var n=clamp(Math.round(dustW*dustH/26000),24,90);
+ dust=[];
+ for(var i=0;i<n;i++){
+  dust.push({
+   x:Math.random()*dustW, y:Math.random()*dustH,
+   r:0.7+Math.random()*1.6, vy:0.12+Math.random()*0.3,
+   ph:Math.random()*Math.PI*2, sw:0.15+Math.random()*0.4,
+   tw:0.5+Math.random()*2, leaf:Math.random()<0.14
+  });
+ }
+}
+function drawDust(t){
+ if(!ctx) return;
+ ctx.clearRect(0,0,dustW,dustH);
+ for(var i=0;i<dust.length;i++){
+  var p=dust[i];
+  p.y-=p.vy; p.x+=Math.sin(t*0.0006*p.tw+p.ph)*p.sw*0.4;
+  if(p.y<-12){p.y=dustH+12;p.x=Math.random()*dustW}
+  if(p.x<-12)p.x=dustW+12; if(p.x>dustW+12)p.x=-12;
+  var a=0.1+0.22*(0.5+0.5*Math.sin(t*0.001*p.tw+p.ph));
+  ctx.beginPath();
+  ctx.fillStyle=p.leaf?'rgba(95,138,107,'+(a*0.8).toFixed(3)+')':'rgba(176,138,62,'+a.toFixed(3)+')';
+  ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+ }
+}
+if(ctx && !reduced){sizeDust(); W.addEventListener('resize',sizeDust)}
+else if(canvas){canvas.style.display='none'}
+D.addEventListener('visibilitychange',function(){hidden=D.hidden});
+
+/* ═════════ MASTER LOOP ═════════ */
+function loop(t){
+ if(!hidden){
+  if(!preDone){
+   var p=clamp((t-preStart)/preDur,0,1), e=1-Math.pow(1-p,3);
+   if(prePct) prePct.textContent=String(Math.round(e*100)).padStart(3,'0');
+   if(preBar) preBar.style.transform='scaleX('+e.toFixed(4)+')';
+   if(p>=1) finishPre();
+  }
+  if(useCursor){
+   rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16;
+   dot.style.transform='translate('+mx+'px,'+my+'px)';
+   ring.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';
+  }
+  if(plxEnabled){
+   var vh=W.innerHeight;
+   for(var i=0;i<plx.length;i++){
+    var o=plx[i], r=o.el.getBoundingClientRect();
+    if(r.bottom>-80 && r.top<vh+80){
+     var center=r.top+r.height/2-vh/2;
+     var tgt=-center*o.f;
+     o.cur+=(tgt-o.cur)*0.08;
+     o.el.style.transform='translate3d(0,'+o.cur.toFixed(2)+'px,0)';
+    }
+   }
+  }
+  if(ctx && !reduced) drawDust(t);
+ }
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
 </html>
+
